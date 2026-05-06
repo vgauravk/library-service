@@ -1,4 +1,4 @@
-# Neighborhood Library Service - Take-Home Assignment
+# Neighborhood Library Service
 
 A full-stack library management system built with Python (FastAPI), PostgreSQL, and Next.js.
 
@@ -311,4 +311,4 @@ docker compose up --build
 
 ## Author
 
-This project was created as a take-home assignment for a Neighborhood Library Service.
+Gaurav Kaushik
