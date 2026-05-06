@@ -69,8 +69,10 @@ library-service/
 ## Setup Instructions
 
 ### Prerequisites
-- Docker and Docker Compose installed
+- Docker Desktop installed and running
 - Ports 3000, 8000, and 5432 available
+
+Docker Desktop includes Docker Engine, the Docker CLI, and Docker Compose. Use the modern Compose command with a space: `docker compose`.
 
 ### Option 1: Using Docker (Recommended)
 
@@ -81,7 +83,7 @@ library-service/
 
 2. **Start all services**
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
 3. **Access the application**
@@ -91,7 +93,13 @@ library-service/
 
 4. **Stop the services**
    ```bash
-   docker-compose down
+   docker compose down
+   ```
+
+5. **Reset the database if needed**
+   ```bash
+   docker compose down -v
+   docker compose up --build
    ```
 
 ### Option 2: Manual Setup (Without Docker)
@@ -116,19 +124,23 @@ library-service/
 
 4. **Setup PostgreSQL database**
    ```bash
-   # Install PostgreSQL and create database
-   createdb library_db
-   createuser library_user
-   
-   # Run initialization script
-   psql -U library_user -d library_db -f init.sql
+   # Install PostgreSQL first, then create the app user and database
+   createuser library_user --pwprompt
+   createdb -O library_user library_db
+   psql "postgresql://library_user:library_pass@localhost:5432/library_db" -f init.sql
    ```
 
 5. **Configure environment**
    ```bash
    cp .env.example .env
-   # Edit .env if needed (default values work for local setup)
    ```
+
+   The default local database URL is:
+   ```text
+   postgresql://library_user:library_pass@localhost:5432/library_db
+   ```
+
+   Make sure the password you set for `library_user` matches `library_pass`, or update `DATABASE_URL` in `backend/.env`.
 
 6. **Run the backend server**
    ```bash
@@ -190,10 +202,10 @@ Visit http://localhost:8000/docs to test all endpoints interactively.
 curl -X POST "http://localhost:8000/books/" \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
-    "isbn": "978-0743273565",
-    "published_year": 1925,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "isbn": "978-0441172719",
+    "published_year": 1965,
     "total_copies": 3,
     "available_copies": 3
   }'
@@ -218,7 +230,7 @@ curl -X POST "http://localhost:8000/borrow/" \
   -d '{
     "book_id": 1,
     "member_id": 1,
-    "due_date": "2024-12-31"
+    "due_date": "2026-05-20"
   }'
 ```
 
@@ -265,10 +277,10 @@ The API handles various error cases:
 **Database connection issues:**
 ```bash
 # Ensure PostgreSQL is running
-docker-compose ps
+docker compose ps
 
 # Check logs
-docker-compose logs postgres
+docker compose logs postgres
 ```
 
 **Frontend not connecting to backend:**
@@ -281,20 +293,20 @@ docker-compose logs postgres
 
 **View logs:**
 ```bash
-docker-compose logs -f backend
-docker-compose logs -f frontend
-docker-compose logs -f postgres
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f postgres
 ```
 
 **Rebuild after changes:**
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 **Reset database:**
 ```bash
-docker-compose down -v
-docker-compose up --build
+docker compose down -v
+docker compose up --build
 ```
 
 ## Author

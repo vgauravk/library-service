@@ -39,7 +39,7 @@ CREATE TABLE borrowing_records (
     borrowed_date DATE NOT NULL DEFAULT CURRENT_DATE,
     due_date DATE NOT NULL,
     returned_date DATE,
-    status VARCHAR(20) NOT NULL DEFAULT 'borrowed' CHECK (status IN ('borrowed', returned')),
+    status VARCHAR(20) NOT NULL DEFAULT 'borrowed' CHECK (status IN ('borrowed', 'returned')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
